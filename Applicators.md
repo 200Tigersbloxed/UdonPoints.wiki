@@ -58,7 +58,7 @@ For the majority of this tutorial, both will be referred to as an "Applicator," 
     + Can also hide GameObjects when being shown
   + Can't be used with Hide After Collect
   + Expected Type: `bool`
-+ Disappear Time (Hide After Collect only)
++ Disappear Time (Show After Collect only)
   + How long it takes for the GameObjects to disappear after being Shown
   + Set to 0 to disable
   + Expected Type: `float`
