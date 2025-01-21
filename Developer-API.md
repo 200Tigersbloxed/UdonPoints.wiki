@@ -254,6 +254,8 @@ public class Demo : UdonSharpBehaviour
         // Iterate through all players
         foreach (VRCPlayerApi player in manager.PlayerList)
         {
+            // Don't include yourself!
+            if(player.isLocal) continue;
             // Get the remote player's money
             decimal playerMoney = manager.GetMoney(player, TargetBehaviour);
             // If they are poorer than us, check the next player
