@@ -1,33 +1,13 @@
-UdonPoints has an object structured logging system, allowing developers to integrate their logging system with UdonPoints easily. UdonPoints already supports a native logging system called [CHAMCHI_Console](https://github.com/kibalab/CHAMCHI_Console).
+UdonPoints has an object structured logging system, allowing developers to integrate their logging system with UdonPoints easily. UdonPoints already supports a native logging system called [ReLog](https://github.com/200Tigersbloxed/ReLog).
 
-## Using CHAMCHI_Console
+## Using ReLog
 
-Firstly, import the CHAMCHI unitypackage into your project. Then follow their setup for creating a DebugUI.
+Simple! First, import the [latest version of ReLog](https://github.com/200Tigersbloxed/ReLog/releases/latest/download/ReLog.unitypackage). Then, simply select your Logger script (should be a child of your UdonPointsManager), then select the CoreLogger you wish to target!
 
-Once completed, it's time to enable the integration! Simply head over to your manager and you should see the Chamchi Logger Integration section appear. Click `Enable Chamchi Integration` and your solution should recompile.
+![rhfghjnfgjhn](https://github.com/user-attachments/assets/cbfe9b87-46ee-4c6c-8a4f-8e613c6e5a9c)
 
 > [!NOTE]
->
-> If you do not see the Chamchi Logger Integration section, that means Chamchi was not found. Please make sure the following directories are valid:
-> + `Assets/Chamchi`
-
-![bdhfgbhjgdf](https://github.com/user-attachments/assets/29dbd323-7f9c-4e80-816c-abdeb5bbb3fa)
-
-Now, you need to setup your logger for Chamchi. Simply click `Edit Current Logger` and add your DebugUI to the `Log Panels` section.
-
-![hjbdfhjdgf](https://github.com/user-attachments/assets/30729b6f-5baa-4d0f-a17e-3d4c831e2913)
-
-And that's it! You should now see logs appear in Chamchi.
-
-> [!IMPORTANT]
->
-> Please do not report issues with Chamchi to UdonPoints!
-
-If you ever want to disable Chamchi integration, simply go to your manager and click `Disable Chamchi Integration`.
-
-> [!WARNING]
->
-> Do not delete any files before disabling the integration!
+> ReLog only supports one CoreLogger, you should not have more than one CoreLogger.
 
 ## Developer API
 
@@ -56,22 +36,12 @@ namespace UdonPoints.Logging
     {
         public UdonPointsManager Manager;
 
-#if UDONPOINTS_CHAMCHI
-        public LogPanel[] LogPanels;
-#endif
-
 #if MY_SPECIAL_LOGGER
         public MyCustomLogger specialLogger;
 #endif
         
         public void Log(string message)
         {
-#if UDONPOINTS_CHAMCHI
-            foreach (LogPanel logPanel in LogPanels)
-            {
-                logPanel.Log(Manager, message);
-            }
-#endif
 #if MY_SPECIAL_LOGGER
             specialLogger.Log(message);
 #endif
@@ -80,12 +50,6 @@ namespace UdonPoints.Logging
 
         public void LogWarn(string message)
         {
-#if UDONPOINTS_CHAMCHI
-            foreach (LogPanel logPanel in LogPanels)
-            {
-                logPanel.LogWarn(Manager, message);
-            }
-#endif
 #if MY_SPECIAL_LOGGER
             specialLogger.LogWarn(message);
 #endif
@@ -94,12 +58,6 @@ namespace UdonPoints.Logging
 
         public void LogError(string message)
         {
-#if UDONPOINTS_CHAMCHI
-            foreach (LogPanel logPanel in LogPanels)
-            {
-                logPanel.LogError(Manager, message);
-            }
-#endif
 #if MY_SPECIAL_LOGGER
             specialLogger.LogError(message);
 #endif
