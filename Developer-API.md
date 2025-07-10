@@ -38,7 +38,7 @@ public class Demo : UdonSharpBehaviour
 {
     public UdonPointsManager Manager;
     // User will then set the Behaviour
-    pulbic UdonPointsBehaviour TargetBehaviour;
+    public UdonPointsBehaviour TargetBehaviour;
 }
 ```
 
@@ -56,7 +56,7 @@ using UdonSharp;
 public class Demo : UdonSharpBehaviour
 {
     public UdonPointsManager Manager;
-    pulbic UdonPointsBehaviour TargetBehaviour;
+    public UdonPointsBehaviour TargetBehaviour;
     public UdonPointsBehaviour AnotherBehaviour;
 
     public void Start()
@@ -82,7 +82,7 @@ public class Demo : UdonSharpBehaviour
     // Assume Manager is null
     public UdonPointsManager Manager;
     // Assume TargetBehaviour is not null
-    pulbic UdonPointsBehaviour TargetBehaviour;
+    public UdonPointsBehaviour TargetBehaviour;
     // Assume AnotherBehaviour is null
     public UdonPointsBehaviour AnotherBehaviour;
 
